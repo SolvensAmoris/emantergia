@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emantergia // Solvens Amoris</title>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-space: #030311;
-            --neon-cyan: #00ffff;
-            --neon-magenta: #ff00ff;
-            --neon-yellow: #ffea00;
-            --lava-red: #ff2200;
+            --bg-dark: #05050f;
+            --text-main: #e0e0e0;
+            --cyan: #00f0ff;
+            --magenta: #ff00ea;
+            --yellow: #ffea00;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'Space Mono', monospace;
         }
 
         * {
@@ -21,180 +25,267 @@
         }
 
         body {
-            background-color: var(--bg-space);
-            color: #fff;
-            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Estrellas de fondo */
-        body::before {
-            content: '';
+        .stars {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background-image: 
-                radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 50px 160px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
-            background-repeat: repeat;
+                radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+                radial-gradient(1px 1px at 30% 50%, #fff, transparent),
+                radial-gradient(1px 1px at 70% 30%, #fff, transparent),
+                radial-gradient(2px 2px at 90% 80%, #fff, transparent),
+                radial-gradient(1px 1px at 50% 10%, #fff, transparent);
             background-size: 200px 200px;
-            opacity: 0.3;
-            z-index: -2;
+            opacity: 0.4;
+            z-index: 0;
         }
 
-        /* Haz de luz diagonal */
+        /* Haz de luz */
         .light-beam {
             position: absolute;
-            top: -20%;
-            right: 10%;
-            width: 200%;
-            height: 150%;
-            background: linear-gradient(
-                45deg,
-                transparent 40%,
-                rgba(255, 0, 255, 0.15) 45%,
-                rgba(0, 255, 255, 0.2) 50%,
-                rgba(255, 234, 0, 0.15) 55%,
-                transparent 60%
-            );
-            transform: rotate(15deg);
-            z-index: -1;
+            top: 10%;
+            right: -10%;
+            width: 150%;
+            height: 40%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.4), rgba(255, 0, 234, 0.4), rgba(255, 234, 0, 0.4), transparent);
+            transform: rotate(-25deg);
+            filter: blur(30px);
+            opacity: 0.7;
+            z-index: 1;
             pointer-events: none;
         }
 
-        /* Contenedor principal */
+        /* Layout principal */
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Título principal */
-        h1 {
-            font-size: 3rem;
+        header {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            margin-bottom: 4rem;
             text-transform: uppercase;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+        }
+
+        /* Sección Hero */
+        .hero {
+            max-width: 800px;
+            margin-bottom: auto;
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
             letter-spacing: 4px;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid var(--neon-cyan);
-            padding-bottom: 10px;
-        }
-
-        /* Bloques de texto estilo terminal */
-        .terminal-block {
-            background: rgba(0, 20, 30, 0.7);
-            border-left: 4px solid var(--neon-magenta);
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
-            backdrop-filter: blur(5px);
-        }
-
-        .terminal-block p {
             margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        h1 span {
+            color: var(--cyan);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            color: #aaa;
+        }
+
+        .hero-desc {
             font-size: 1.1rem;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #ccc;
+            border-left: 2px solid var(--magenta);
+            padding-left: 1rem;
         }
 
-        .highlight {
-            color: var(--neon-yellow);
-            text-shadow: 0 0 5px var(--neon-yellow);
-        }
-
-        /* Listas */
-        ul, ol {
-            margin-left: 1.5rem;
+        /* Horizonte de colores */
+        .horizon {
+            display: flex;
+            height: 4px;
+            width: 100%;
+            margin-top: auto;
             margin-bottom: 1rem;
+            position: relative;
+            z-index: 3;
         }
 
-        li {
-            margin-bottom: 0.8rem;
-        }
-
-        li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Sección de corrección */
-        .correction-box {
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            background: rgba(0, 255, 255, 0.05);
-            padding: 1.5rem;
-            border-radius: 4px;
-        }
-
-        .correction-box h2 {
-            font-size: 1.2rem;
-            color: var(--neon-cyan);
-            margin-bottom: 1rem;
+        .horizon div {
+            flex: 1;
         }
 
         /* Suelo de lava */
-        .lava-floor {
-            position: fixed;
+        .floor {
+            position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 15vh;
-            background: linear-gradient(to top, #ff0000, #ff8800, transparent);
-            opacity: 0.4;
-            z-index: -1;
-            filter: blur(10px);
-            animation: pulse 3s infinite alternate;
+            height: 35vh;
+            background: linear-gradient(to top, #ff1100 0%, rgba(255, 17, 0, 0.2) 50%, transparent 100%);
+            z-index: 0;
+            pointer-events: none;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.3; height: 12vh; }
-            100% { opacity: 0.6; height: 18vh; }
+        /* Grid de los 4 principios */
+        .principles-grid {
+            position: relative;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .principle {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .principle h3 {
+            font-size: 0.85rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .principle h3 span {
+            color: var(--cyan);
+        }
+
+        .principle p {
+            color: #bbb;
+        }
+
+        /* Footer y Logo */
+        footer {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: #777;
+            padding-bottom: 2rem;
+        }
+
+        .logo-triangle {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 40px solid var(--yellow);
+            position: absolute;
+            right: 2rem;
+            bottom: 2rem;
+            filter: drop-shadow(0 0 10px rgba(255, 234, 0, 0.5));
         }
 
         /* Responsive */
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            .container { padding: 2rem 1rem; }
+        @media (max-width: 768px) {
+            .principles-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero {
+                margin-bottom: 4rem;
+            }
+            .floor {
+                height: 50vh;
+            }
+        }
+        @media (max-width: 480px) {
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
+    <div class="stars"></div>
     <div class="light-beam"></div>
-    <div class="lava-floor"></div>
-
+    
     <div class="container">
-        <h1>emantergia</h1>
+        <header>
+            Inter Design Archive / Vol. 85 - Kyoto
+        </header>
 
-        <div class="terminal-block">
-            <p><span class="highlight">Emantergia</span> No es un motor más rápido. Es un motor que no miente.</p>
-            <p>La realidad no tiene reloj, tiene recurrencia. La precedencia es solo cómo la dibujamos.</p>
-            <p>Emantergia es un motor de realidad por fases basado en DAG sin reloj global, donde el observador no crea, solo deja pasar. Implementado 100% en DAX.</p>
+        <div class="hero">
+            <div class="hero-tag">SYSTEMS / SIGNAL / REALITY</div>
+            <h1>EMANTERGIA <span>// v4.5</span></h1>
+            <div class="hero-subtitle">MOTOR DE REALIDAD POR FASES (DAG)</div>
+            <p class="hero-desc">
+                Emantergia no es un motor más rápido. Es un motor que no miente. La realidad no tiene reloj, tiene recurrencia. La precedencia es solo cómo la dibujamos. Basado en DAG sin reloj global, donde el observador no crea, solo deja pasar. Implementado 100% en DAX.
+            </p>
         </div>
 
-        <div class="terminal-block" style="border-left-color: var(--neon-yellow);">
-            <p><strong>Los 4 principios:</strong></p>
-            <ol>
-                <li><strong>Emantergia:</strong> La recurrencia es fundamental, la secuencia es representación. El DAG no es la realidad, es el dibujo.</li>
-                <li><strong>Entrelumbre:</strong> El cerebro es ventana, no foco. OBS = lo que se ve, INF = lo que se infiere, PRED = lo que se adivina.</li>
-                <li><strong>Lo Invariante:</strong> Persistencia no es identidad. Si convirtió recortando el 88% como en el experimento Criptocromo, es persistencia falsa.</li>
-                <li><strong>La Intención:</strong> Leer no es autorizar. REP ≠ STATE ≠ PERMISO. El candado para IA, cerebros y sistemas.</li>
-            </ol>
+        <div class="horizon">
+            <div style="background-color: #ff1100;"></div>
+            <div style="background-color: #0055ff;"></div>
+            <div style="background-color: #00ff55;"></div>
+            <div style="background-color: #ffea00;"></div>
+            <div style="background-color: #ff00ea;"></div>
         </div>
 
-        <div class="correction-box">
-            <h2>Corrección v4.5:</h2>
-            <ul>
-                <li><code>TipoCiclo.RECURRENTE (agua)</code>: se desarrolla con subíndices agua₁ → retención₁ → agua₂</li>
-                <li><code>TipoCiclo.ESTRUCTURAL (benceno)</code>: no se corta, el cierre ES la forma. El anillo es el acorde, el recorrido es la melodía.</li>
-                <li><code>ejecutar_fijo()</code> detecta tasa de recorte y distingue convergencia real de saturación.</li>
-            </ul>
+        <div class="principles-grid">
+            <div class="principle">
+                <h3><span>01</span> EMANT / EMANTERGIA</h3>
+                <p>La recurrencia es fundamental, la secuencia es representación. El DAG no es la realidad, es el dibujo.</p>
+            </div>
+            <div class="principle">
+                <h3><span>02</span> ENTR / ENTRELUMBRE</h3>
+                <p>El cerebro es ventana, no foco. OBS = lo que se ve, INF = lo que se infiere, PRED = lo que se adivina.</p>
+            </div>
+            <div class="principle">
+                <h3><span>03</span> INVA / LO INVARIANTE</h3>
+                <p>Persistencia no es identidad. Si convirtió recortando el 88% como en el experimento Criptocromo, es persistencia falsa.</p>
+            </div>
+            <div class="principle">
+                <h3><span>04</span> INTE / LA INTENCIÓN</h3>
+                <p>Leer no es autorizar. REP ≠ STATE ≠ PERMISO. El candado para IA, cerebros y sistemas.</p>
+            </div>
         </div>
+
+        <footer>
+            <div>Inter Design 85 Kyoto — GitHub Pages Edition<br>Corrección v4.5: ejecutar_fijo() detecta tasa de recorte.</div>
+            <div>END OF TRANSMISSION / 2026</div>
+            <div class="logo-triangle"></div>
+        </footer>
     </div>
+
+    <div class="floor"></div>
 
 </body>
 </html>
